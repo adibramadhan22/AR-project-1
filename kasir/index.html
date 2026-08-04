@@ -11,14 +11,14 @@
 <body class="bg-stone-100 h-screen flex flex-col overflow-hidden">
 
     <!-- HEADER -->
-    <header class="relative bg-gradient-to-r from-stone-950 via-stone-900 to-stone-800 text-white px-5 flex justify-between items-center z-10 overflow-hidden shadow-2xl">
+    <header class="relative bg-gradient-to-r from-stone-950 via-stone-900 to-stone-800 text-white px-3 sm:px-5 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-1 sm:gap-0 py-2 sm:py-0 z-10 shadow-2xl">
         <div class="absolute inset-0 pointer-events-none" style="background-image:radial-gradient(circle,rgba(255,255,255,0.04) 1px,transparent 1px);background-size:28px 28px;"></div>
         <div class="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-amber-500 to-transparent opacity-70"></div>
         <div class="absolute -left-10 top-0 bottom-0 w-48 bg-amber-600 opacity-[0.06] blur-3xl pointer-events-none"></div>
 
         <!-- Logo + Brand -->
-        <div class="flex items-center gap-4 py-3.5 relative">
-            <div class="relative">
+        <div class="flex items-center gap-2 sm:gap-4 py-1 sm:py-3.5 relative">
+            <div class="relative shrink-0">
                 <div class="w-13 h-13 rounded-xl bg-gradient-to-br from-amber-400 to-amber-700 flex flex-col items-center justify-center shadow-xl shadow-amber-900/50 ring-1 ring-white/10 overflow-hidden p-2">
                     <svg class="w-6 h-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M18 8h1a4 4 0 010 8h-1"/>
@@ -31,12 +31,12 @@
             </div>
             <div>
                 <div class="flex items-center gap-2">
-                    <h1 class="text-base font-extrabold leading-none tracking-tight text-white flex items-center">
+                    <h1 class="text-sm sm:text-base font-extrabold leading-none tracking-tight text-white flex items-center whitespace-nowrap">
                         <span id="brand-name"></span><span class="brand-cursor">|</span>
                     </h1>
-                    <span class="text-[9px] font-black border border-amber-500/50 text-amber-400 bg-amber-500/10 px-1.5 py-0.5 rounded tracking-[0.18em] uppercase">Kasir</span>
+                    <span class="hidden sm:inline text-[9px] font-black border border-amber-500/50 text-amber-400 bg-amber-500/10 px-1.5 py-0.5 rounded tracking-[0.18em] uppercase">Kasir</span>
                 </div>
-                <p class="text-[11px] text-stone-400 mt-1 leading-none">Panel Manajemen Pesanan</p>
+                <p class="hidden sm:block text-[11px] text-stone-400 mt-1 leading-none">Panel Manajemen Pesanan</p>
             </div>
         </div>
 
@@ -47,7 +47,7 @@
         </div>
 
         <!-- Right: Nav + User -->
-        <div class="flex items-center gap-3 py-3.5 relative">
+        <div class="flex flex-wrap items-center gap-2 py-1 sm:py-3.5 relative">
             <!-- Nav Tabs -->
             <nav class="flex gap-2" aria-label="Navigasi utama">
                 <button id="tab-pesanan" type="button" class="tab-btn relative flex items-center gap-2 px-4 py-2 rounded-lg bg-amber-600 text-white font-semibold text-sm transition-all hover:bg-amber-500 shadow-md shadow-amber-900/40">
@@ -66,7 +66,7 @@
             </nav>
 
             <!-- Divider -->
-            <div class="w-px h-6 bg-stone-700"></div>
+            <div class="hidden sm:block w-px h-6 bg-stone-700"></div>
 
             <!-- User badge + logout -->
             <div class="flex items-center gap-2">
