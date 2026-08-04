@@ -1,0 +1,230 @@
+﻿body {
+    font-family: 'Inter', sans-serif;
+    background-image: radial-gradient(circle, rgba(120, 113, 108, 0.1) 1px, transparent 1px);
+    background-size: 20px 20px;
+}
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateX(20px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes scaleIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.menu-card {
+    animation: fadeIn 0.3s ease-out forwards;
+}
+
+.cart-item {
+    animation: slideIn 0.3s ease-out forwards;
+}
+
+.modal-content {
+    animation: scaleIn 0.2s ease-out forwards;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f5f5f4;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #a8a29e;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #78716c;
+}
+
+/* Product card hover effect */
+.product-image {
+    transition: transform 0.3s ease;
+}
+
+.group:hover .product-image {
+    transform: scale(1.05);
+}
+
+/* Print styles */
+@media print {
+    body * {
+        visibility: hidden;
+    }
+    #receipt-modal, #receipt-modal * {
+        visibility: visible;
+    }
+    #receipt-modal {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        background: white !important;
+    }
+    .no-print {
+        display: none !important;
+    }
+}
+
+/* Status badges */
+.status-paid {
+    background-color: #dcfce7;
+    color: #15803d;
+}
+
+.status-pending {
+    background-color: #fef9c3;
+    color: #a16207;
+}
+
+.status-failed {
+    background-color: #fee2e2;
+    color: #b91c1c;
+}
+
+/* Receipt styling */
+.receipt-divider {
+    border-top: 1px dashed #d6d3d1;
+    margin: 8px 0;
+}
+
+/* Input focus effects */
+input:focus, select:focus {
+    box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.2);
+}
+
+/* Button active states */
+button:active {
+    transform: scale(0.97);
+}
+
+/* Loading state */
+.loading {
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+/* Category filter pills */
+.cat-pill {
+    padding: 0.35rem 1rem;
+    border-radius: 9999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    background: white;
+    border: 1.5px solid #d6d3d1;
+    color: #57534e;
+    transition: all 0.2s;
+    cursor: pointer;
+    white-space: nowrap;
+}
+.cat-pill:hover {
+    border-color: #d97706;
+    color: #d97706;
+    background: #fffbeb;
+}
+.cat-pill.active {
+    background: #d97706;
+    border-color: #d97706;
+    color: white;
+}
+
+/* Toast notifications */
+@keyframes slideInRight {
+    from { opacity: 0; transform: translateX(40px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+@keyframes toastFadeOut {
+    from { opacity: 1; transform: translateX(0); }
+    to { opacity: 0; transform: translateX(40px); }
+}
+
+.toast {
+    padding: 0.75rem 1.1rem;
+    border-radius: 0.75rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+    animation: slideInRight 0.3s ease-out forwards;
+    pointer-events: all;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-width: 220px;
+    max-width: 300px;
+}
+.toast-success {
+    background: #d1fae5;
+    color: #065f46;
+    border-left: 4px solid #10b981;
+}
+.toast-error {
+    background: #fee2e2;
+    color: #991b1b;
+    border-left: 4px solid #ef4444;
+}
+.toast-warning {
+    background: #fef3c7;
+    color: #92400e;
+    border-left: 4px solid #f59e0b;
+}
+
+/* Checkout button glow when cart has items */
+.checkout-ready {
+    box-shadow: 0 4px 20px rgba(217, 119, 6, 0.45);
+}
+.checkout-ready:hover {
+    box-shadow: 0 6px 28px rgba(217, 119, 6, 0.65);
+}
+/* Marquee running text */
+@keyframes marqueeScroll {
+    0%   { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+.marquee-track {
+    animation: marqueeScroll 28s linear infinite;
+}
+
+.marquee-track:hover {
+    animation-play-state: paused;
+}
+/* Typewriter cursor for brand name */
+@keyframes cursorBlink {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0; }
+}
+.brand-cursor {
+    color: #fbbf24;
+    font-weight: 200;
+    margin-left: 1px;
+    animation: cursorBlink 0.75s step-end infinite;
+}
+/* Lightbox */
+@keyframes lightboxIn {
+    from { opacity: 0; transform: scale(0.88); }
+    to   { opacity: 1; transform: scale(1); }
+}
+@keyframes lightboxOut {
+    from { opacity: 1; transform: scale(1); }
+    to   { opacity: 0; transform: scale(0.88); }
+}
+
+.lightbox-content {
+    animation: lightboxIn 0.22s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+.lightbox-content.closing {
+    animation: lightboxOut 0.18s ease-in forwards;
+}
